@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Checker</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; }
+    input { padding: 10px; width: 250px; }
+    button { padding: 10px 20px; margin-left: 10px; }
+    #result { margin-top: 20px; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Check Number</h1>
+  <input id="numberInput" placeholder="Enter number" />
+  <button onclick="checkNumber()">Check</button>
+  <div id="result"></div>
+
+  <script>
+    async function checkNumber() {
+      const number = document.getElementById("numberInput").value.trim();
+      const res = await fetch(`/api/check?number=${number}`);
+      const data = await res.json();
+      document.getElementById("result").innerText = 
+        data.exists ? "✅ Number exists!" : "❌ Number not found";
+    }
+  </script>
+</body>
+</html>
